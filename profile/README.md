@@ -1,46 +1,64 @@
 # GetPublicIP
 
-**Dedicated public IP addresses, delivered to your home or office behind CGNAT.**
+**A dedicated public IPv4 and IPv6 address for a server at home or in the office, even behind CGNAT.**
 
-GetPublicIP gives you a stable, dedicated public IPv4 and IPv6 address even if your ISP puts you behind Carrier-Grade NAT, only hands out dynamic IPs, or simply doesn't support port forwarding. All traffic on all 65,535 ports is forwarded from your public address to wherever you are running.
+[getpublicip.com](https://getpublicip.com)
+
+## What it does
+
+Many ISPs no longer give a connection its own public address. Starlink, T-Mobile Home Internet and many mobile and rural providers put customers behind carrier-grade NAT (CGNAT), where port forwarding cannot work. Others hand out an address that changes.
+
+GetPublicIP gives your server its own public address. Your device opens an encrypted WireGuard tunnel out to us, and traffic for the address arrives through it. Because the tunnel is outbound, it needs no port forwarding and no change to your router, and it works on any connection that can reach our servers.
+
+- A dedicated public IPv4 and IPv6 address that stays yours while you subscribe
+- Every port, over TCP, UDP and ICMP
+- Traffic is routed, never proxied: we do not terminate TLS or modify packets, so your server holds its own certificates and keys
+- Reverse DNS you set yourself, and mail servers are supported
+- Port mappings, port ranges and source-IP rules, set in the dashboard
+- The apps offer a full tunnel, or a split tunnel that carries only the traffic for your public address
+- 32 locations on 6 continents
+- $8.99 USD a month for each IP. No contract, and you can cancel at any time
+- 99.9% availability, under a published [service level agreement](https://getpublicip.com/legal/service-level-agreement)
+
+## Ways to connect
+
+| Platform | How | Docs |
+|---|---|---|
+| Docker | The `ghcr.io/getpublicip/getpublicip` image forwards ports to your other containers by service name | [Docker](https://getpublicip.com/docs/docker) |
+| Unraid | A plugin with a settings page for your apps and ports | [Unraid](https://getpublicip.com/docs/unraid) |
+| Linux | A command-line client with a terminal interface (beta), or a plain WireGuard config | [Linux](https://getpublicip.com/docs/linux) |
+| Windows | GetPublicIP for Windows (beta) | [Windows](https://getpublicip.com/docs/windows) |
+| macOS | GetPublicIP for Mac (beta) | [macOS](https://getpublicip.com/docs/macos) |
+| Anything else | A standard WireGuard config from the dashboard | [Getting started](https://getpublicip.com/docs/getting-started) |
+
+With Docker, a mapping is one line:
+
+```yaml
+GETPUBLICIP_MAPPINGS: "443/tcp->web:443; 25565/tcp->minecraft:25565"
+```
+
+## When something else fits better
+
+- A website only, over HTTP or HTTPS: Cloudflare Tunnel is free and does that well.
+- Reaching your own devices from your own devices: Tailscale or another mesh VPN.
+- Your ISP gives you a public address and port forwarding works: you may not need us.
+
+We compare the three in [GetPublicIP vs Cloudflare Tunnel vs Tailscale](https://getpublicip.com/guides/self-hosting/getpublicip-vs-cloudflare-tunnel-vs-tailscale).
+
+## Guides
+
+- [How to check if you are behind CGNAT](https://getpublicip.com/guides/self-hosting/how-to-check-if-you-are-behind-cgnat)
+- [Port forwarding not working](https://getpublicip.com/guides/self-hosting/port-forwarding-not-working)
+- [A public IP behind CGNAT](https://getpublicip.com/cgnat-public-ip)
+- [A static IP and port forwarding on Starlink](https://getpublicip.com/starlink-public-ip)
+- [All guides](https://getpublicip.com/guides)
+
+## Get started
+
+- [Create an account](https://getpublicip.com/sign-up)
+- [Getting started](https://getpublicip.com/docs/getting-started)
+- [Contact us](https://getpublicip.com/contact-us), or open a ticket from the dashboard
 
 ---
 
-## What We Solve
-
-Most residential and mobile ISPs share a single public IP across hundreds of customers using CGNAT. This makes it impossible to:
-
-- Self-host a web server, game server, or media server from home
-- Accept inbound SSH connections to a home lab
-- Use services that require a consistent, routable address
-- Run a NAS, camera system, or IoT device that needs to be reachable
-
-GetPublicIP puts a dedicated public address in front of your device in minutes, with no router access required.
-
----
-
-## How It Works
-
-1. Subscribe and pick a region — you get a dedicated public IPv4 and IPv6 address.
-2. Download your config file from the dashboard.
-3. Install the config on any Linux, Windows, macOS, Android, or iOS device.
-4. Your public address is live. Configure port mappings and reverse DNS from the dashboard.
-
-From the internet's perspective, your device is fully reachable at a stable, routable address.
-
----
-
-## Privacy First
-
-Unlike reverse proxies and traditional VPN services, GetPublicIP never terminates your SSL/TLS connections. Your traffic is forwarded at the network layer directly to your device — we only see encrypted packets and nothing else. TLS is terminated by your own server, meaning your connections are truly end-to-end encrypted and your private keys never leave your hands. No man-in-the-middle, no certificate inspection, no logging of your traffic.
-
----
-
-## Links
-
-- **Website**: [getpublicip.com](https://getpublicip.com)
-- **Support**: Open a ticket from the dashboard or email support@getpublicip.com
-
----
-
-*GetPublicIP — New Zealand*
+GetPublicIP Limited, New Zealand. [Terms of Service](https://getpublicip.com/legal/terms-of-service) · [Privacy Policy](https://getpublicip.com/legal/privacy-policy)
